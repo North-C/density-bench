@@ -14,7 +14,19 @@
 | --- | --- |
 | [datasets/arm-a-java-quota-20261225](datasets/arm-a-java-quota-20261225/HOWTO.md) | 42 次回放、2,205 步的逐次与逐步记录，统计和绘图脚本，测量时使用的执行源码 |
 | [experiment-checks](experiment-checks/) | 环境采集、开跑前预检、工作量检查三个脚本 |
-| [perf-results/native55/suite](perf-results/native55/suite/) | 55 项轨迹的裸机回放与校验源码，`kp/reference/` 为各项的参考退出码和补丁摘要 |
+| [runners/java-single](runners/java-single/README.md) | 两项 Java 任务的单实例执行器，用同一套脚本跑裸机、普通容器和单沙箱 |
+| [runners/density-sandbox](runners/density-sandbox/README.md) | 沙箱并发回放的模板脚本、配置生成、验收工具和操作指南 |
+| [perf-results/native55](perf-results/native55/README.md) | 55 项轨迹的裸机回放与校验源码，支持 1 至 384 槽，`kp/reference/` 为各项的参考退出码和补丁摘要 |
+
+## 按场景选择测试套
+
+| 场景 | 入口 | 当前状态 |
+| --- | --- | --- |
+| 单实例，裸机、普通容器或沙箱 | [runners/java-single](runners/java-single/README.md) | x86 机型 B 已真机验证，ARM 机型 A 尚未用这套脚本运行。只覆盖 JDBC 和 OpenRefine，不绑核，每实例限 2 CPU、4 GiB |
+| 384 实例，裸机 | [perf-results/native55](perf-results/native55/README.md) | 能完整运行，但还没有通过严格校验的整轮成绩。绑核，准备脚本只支持 ARM64 |
+| 384 实例，沙箱 | [runners/density-sandbox](runners/density-sandbox/README.md) | 能完整运行，但有命令超时，且不核对管道退出码和补丁 |
+
+**384 实例的裸机与沙箱目前不能直接比较**：两边的 CPU 限制、计时和校验方式不同，要先统一。
 
 ## 复算数据
 
@@ -42,6 +54,6 @@ python3 -IB experiment-checks/env_snapshot.py --out after.json --against before.
 
 ## 未包含的内容
 
-- 55 项轨迹、镜像和离线依赖包没有收录，仅凭 `suite/` 不能直接运行。JDBC 和 OpenRefine 的轨迹、镜像和操作步骤见 [java-replay-bench](https://github.com/North-C/java-replay-bench)。
+- 55 项轨迹、镜像和离线依赖包没有收录，384 实例的两个入口都要另外准备这些输入。JDBC 和 OpenRefine 的轨迹、镜像和操作步骤见 [java-replay-bench](https://github.com/North-C/java-replay-bench)。
 - 命令输出全文、平台日志和机器登录信息没有公开。
-- 图表报告和演示文稿见 [materials 仓库的 Java 离线回放材料](https://github.com/North-C/materials/tree/main/ai_sandbox/cubesandbox/perf/reports/java-replay-offline-arm-a-x86-b-20261224)，沙箱密度测试指南见[同仓库的 swe-replay-density](https://github.com/North-C/materials/tree/main/ai_sandbox/cubesandbox/benchmark/swe-replay-density)。
+- 图表报告和演示文稿见 [materials 仓库的 Java 离线回放材料](https://github.com/North-C/materials/tree/main/ai_sandbox/cubesandbox/perf/reports/java-replay-offline-arm-a-x86-b-20261224)，沙箱并发回放的历史结果见[同仓库的 swe-replay-density](https://github.com/North-C/materials/tree/main/ai_sandbox/cubesandbox/benchmark/swe-replay-density/results)。
