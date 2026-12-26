@@ -1,4 +1,4 @@
-"""Check replay work against frozen ARM64 references. Does not score timings."""
+"""Check replay work against the reviewed references for each experiment."""
 import argparse
 import csv
 import hashlib
@@ -16,18 +16,35 @@ import validate
 LIMITS = {
     "gavv__httpexpect-230": {82: 1, 90: 1, 97: 1},
     "alangpierce__sucrase-800": {90: 5, 120: 5, 123: 0.2},
+    "microsoft__mssql-jdbc-1838": {34: 1},
+    "openrefine__openrefine-6161": {41: 2.5, 42: 0.5},
 }
 LOCK = {
     "gavv__httpexpect-230": "7940aa50b11393e57f85c50d50bb75de90a03c2644dd091ff5b7ec417e2e0203",
     "alangpierce__sucrase-800": "58750778dfe7b0e77940bcc343eab96464d9c0e19e369fcb3c545675d3dfdbd4",
+    "microsoft__mssql-jdbc-1838": "c64c914a134129745a01e112e79744ee778c4256982024d3a1f17b211eb73025",
+    "openrefine__openrefine-6161": "c19b6140ffea15e35e9769ace1e4cf5ae212cb349f8aa3603b3ab6d3fe893397",
 }
+X86_B_LOCK = {
+    "microsoft__mssql-jdbc-1838": "1db092b1968dbe206291ec87b40e3c80f4bb31913149d69372e286275ca0a204",
+    "openrefine__openrefine-6161": "72b6ce94c6f07c8f7daf1fd73a4e3f31b9492d069d50b30048444481d056bb5e",
+}
+JAVA_OUTPUTS = {"microsoft__mssql-jdbc-1838": (421, 0), "openrefine__openrefine-6161": (722, 86)}
 
 
-def reference(case):
+def reference(case, batch=None):
     if case not in LIMITS:
         raise ValueError(f"unreviewed case: {case}")
-    raw = (ROOT / "kp/reference" / (case + ".json")).read_bytes()
-    if hashlib.sha256(raw).hexdigest() != LOCK[case]:
+    lock = LOCK
+    if case in JAVA_OUTPUTS:
+        if batch is None:
+            raise ValueError("missing Java batch")
+        arch = json.loads((batch / "plan.json").read_text())["arch"]
+        lock = {"aarch64": LOCK, "x86_64": X86_B_LOCK}[arch]
+        raw = (batch / "reference.json").read_bytes()
+    else:
+        raw = (ROOT / "kp/reference" / (case + ".json")).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != lock[case]:
         raise ValueError(f"{case}: reference changed")
     return json.loads(raw)
 
@@ -49,7 +66,7 @@ def check(path):
     run = json.loads((path / "result.json").read_text())
     steps = [json.loads(line) for line in (path / "steps.jsonl").read_text().splitlines()]
     case = run["instance_id"]
-    ref = reference(case)
+    ref = reference(case, path.parent)
     if run["steps"] != ref["steps"] or [s["step"] for s in steps] != list(range(1, ref["steps"] + 1)):
         return ["incomplete, duplicate or reordered steps"]
     errors = timing(case, steps)
@@ -62,7 +79,18 @@ def check(path):
     run["stdout_sizes"] = sizes
     if run["source_sha256"] != ref["source_sha256"]:
         errors.append("different input trace")
-    if validate.outcome(run) != "matched" or run.get("memory_failcnt"):
+    if case in JAVA_OUTPUTS:
+        # quota-three records the final verdict after teardown instead of launcher_rc.
+        if (run["valid"] is not True or run["errors"] or run.get("pid_limit_hits")
+                or run.get("memory_failcnt") or run.get("launcher_rc", 0) != 0):
+            errors.append("invalid quota replay or resource limit")
+        if (run["classes"], run["runtime_jars"]) != JAVA_OUTPUTS[case]:
+            errors.append("unexpected compiler output")
+        if case == "microsoft__mssql-jdbc-1838":
+            log = (path / "commands.log").read_text()
+            if "BUILD SUCCESS" not in log.partition("### step 34\n")[2].partition("### step 35\n")[0]:
+                errors.append("missing Maven success at step 34")
+    elif validate.outcome(run) != "matched" or run.get("memory_failcnt"):
         errors.append("execution error, timeout or resource limit")
     errors.extend(validate.compare(case, ref, run))
     for i in LIMITS[case]:
@@ -88,7 +116,7 @@ def history():
         groups[r["sample"], r["case"], r["slot"], r["round"]].append(r)
     if not groups:
         raise ValueError("empty history")
-    refs = {case: reference(case) for case in LIMITS}
+    refs = {case: reference(case) for case in LIMITS if case not in JAVA_OUTPUTS}
     for (sample, case, slot, rnd), rows in groups.items():
         ref = refs[case]
         steps = [dict(step=int(r["step"]), seconds=float(r["seconds"]),
