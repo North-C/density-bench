@@ -1,0 +1,50 @@
+mount_/mssql-jdbc=tmpfs
+mount_/tmp=tmpfs
+mount_/root/.m2=tmpfs
+identity=uid=53049(native55_53049) gid=50700(native55) groups=50700(native55)
+allowed=0-1
+allowed_mems=0
+mem=3992068
+head=7ffc2f0b5c7b88269c7603f5e3faeb1470fd44ea
+kernel=6.6.0-cube.bm.guest.003
+clock_sha256=0d501d1bd2d204ec4703fe6d2f6e1c383bddcfcc772d6dafb50f2fcc842557fe
+mem_limit=4294967296
+cpu_max=200000 100000
+oom_kill=0
+workspace_sha256=bbb4d6c2568eec485f179f861932de4d57bc567e77c99391f8eeaacf5e5c4022
+git_status_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+jar_count=215
+jar_sha256=2e6825d77bea1e3db97687fb2fe606bc44b6aa96d7ff90fae80be540b6db6302
+m2_sha256=c814cd18fbba35f68d3f003bc9392d8617f709630369c23fce8c8ed97b6459f3
+settings_sha256=c4c36f672b6580a8b49795c3e08a586b470f8869da629b741d98ebf997d0f2df
+core_sha256=682d49f7b59007d0da6739499906817b2f0870a41b47f115cbc56c3f28bf4082
+java_release=JAVA_RUNTIME_VERSION="17.0.19+13"
+maven_jdk_release=JAVA_RUNTIME_VERSION="21.0.11+13"
+mavenrc=export JAVA_HOME=/opt/bisheng-jdk-21
+default_ActiveProcessorCount=2
+default_CICompilerCount=2
+default_ConcGCThreads=1
+default_InitialHeapSize=67108864
+default_MaxHeapSize=1073741824
+default_ParallelGCThreads=2
+default_UseContainerSupport=true
+default_UseG1GC=true
+default_UseLargePages=false
+default_UseTransparentHugePages=false
+maven_ActiveProcessorCount=2
+maven_CICompilerCount=2
+maven_ConcGCThreads=1
+maven_InitialHeapSize=67108864
+maven_MaxHeapSize=1073741824
+maven_ParallelGCThreads=2
+maven_UseContainerSupport=true
+maven_UseG1GC=true
+maven_UseLargePages=false
+maven_UseTransparentHugePages=false
+maven_version=3.9.16
+maven_runtime=21.0.11,
+python=Python 3.11.6
+shell=5.2.21(1)-release
+env_sha256=eddea54a4e613533d74fcd8a75ce2cef42f181ec886ff271b90f92cee239c019
+java_toolchain=/opt/java/openjdk|/usr/share/maven|en_US.UTF-8|Etc/UTC|/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+first_artifacts=0

@@ -1,0 +1,83 @@
+#!/bin/bash
+set -euo pipefail
+export PATH="$REPLAY_PATH" HOME=/root
+cd /testbed
+k=$1
+test "$(id -u)" = 53049 && test "$(id -g)" = 50700
+project=$(cat /runner/workdir)
+test "$(readlink -f /testbed)" = "$project"
+if [[ $project == /mssql-jdbc ]];then
+    target=target/classes
+    mjdk=/opt/bisheng-jdk-21
+    extra=(/etc/mavenrc /opt/bisheng-jdk-21/release /opt/bisheng-jdk-21/bin/java /opt/replay-python/bin/python3.11 /usr/local/bin/python3)
+else
+    target=main/webapp/WEB-INF/classes
+    mjdk=/opt/java/openjdk
+    extra=(/usr/bin/python3)
+fi
+for d in "$project" /tmp /root/.m2 ;do
+    test "$(stat -f -c %T "$d")" = tmpfs
+    test -w "$d"
+    printf 'mount_%s=tmpfs\n' "$d"
+done
+printf 'identity=%s\n' "$(id)"
+printf 'allowed=%s\n' "$(awk '/Cpus_allowed_list/{print $2}' /proc/self/status)"
+printf 'allowed_mems=%s\n' "$(awk '/Mems_allowed_list/{print $2}' /proc/self/status)"
+printf 'mem=%s\n' "$(awk '/MemTotal/{print $2}' /proc/meminfo)"
+printf 'head=%s\n' "$(git rev-parse HEAD)"
+printf 'kernel=%s\n' "$(uname -r)"
+printf 'clock_sha256=%s\n' "$(sha256sum /runner/meter | cut -d' ' -f1)"
+if [[ -f /sys/fs/cgroup/memory.max ]];then
+ printf 'mem_limit=%s\n' "$(cat /sys/fs/cgroup/memory.max)"
+ printf 'cpu_max=%s\n' "$(cat /sys/fs/cgroup/cpu.max)"
+ printf 'oom_kill=%s\n' "$(awk '$1=="oom_kill"{print $2}' /sys/fs/cgroup/memory.events)"
+else
+ cpu_group=$(awk -F: '$2 ~ /(^|,)cpu(,|$)/{print $3}' /proc/self/cgroup)
+ test -n "$cpu_group"
+ ctl=/sys/fs/cgroup/cpu,cpuacct"$cpu_group"
+ printf 'cpu_max=%s %s\n' "$(cat "$ctl/cpu.cfs_quota_us")" "$(cat "$ctl/cpu.cfs_period_us")"
+ cg=$(awk -F: '$2=="memory"{print $3}' /proc/self/cgroup)
+ printf 'mem_limit=%s\n' "$(cat /sys/fs/cgroup/memory"$cg"/memory.limit_in_bytes)"
+fi
+if [[ $k == before ]];then
+    printf 'workspace_sha256='
+    find . -path ./.git -prune -o -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
+    printf 'git_status_sha256='
+    git status --porcelain | sha256sum | cut -d' ' -f1
+    printf 'jar_count=%s\n' "$(find /root/.m2/repository -name '*.jar' -type f | wc -l)"
+    printf 'jar_sha256='
+    find /root/.m2/repository -name '*.jar' -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
+    printf 'm2_sha256='
+    find /root/.m2/repository -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
+    printf 'settings_sha256='; sha256sum /root/.m2/settings.xml | cut -d' ' -f1
+    grep -q '<offline>true</offline>' /root/.m2/settings.xml
+    printf 'core_sha256='
+    sha256sum /bin/bash /etc/profile /etc/profile.d/*.sh /root/.bashrc /root/.profile /usr/share/maven/bin/mvn /opt/java/openjdk/{release,bin/java} "${extra[@]}" | sha256sum | cut -d' ' -f1
+    printf 'java_release='; grep '^JAVA_RUNTIME_VERSION=' /opt/java/openjdk/release
+    printf 'maven_jdk_release='; grep '^JAVA_RUNTIME_VERSION=' "$mjdk/release"
+    if [[ -f /etc/mavenrc ]]; then printf 'mavenrc='; cat /etc/mavenrc; fi
+    for variant in default maven;do
+        if [[ $variant == default ]]; then bin=$JAVA_HOME/bin/java; else bin=$mjdk/bin/java;fi
+        "$bin" -XX:+PrintFlagsFinal -version 2>&1 | awk -v mode="$variant" '$2 ~ /^(ActiveProcessorCount|InitialHeapSize|MaxHeapSize|ParallelGCThreads|ConcGCThreads|CICompilerCount|UseG1GC|UseLargePages|UseTransparentHugePages|UseContainerSupport)$/ {print mode "_" $2 "=" $4}'
+    done
+    mvn -v 2>&1 | sed -E 's/\x1b\[[0-9;]*m//g' | awk '/^Apache Maven / {print "maven_version=" $3} /^Java version:/ {print "maven_runtime=" $3}'
+    printf 'python='; python3 --version
+    printf 'shell=%s\n' "$BASH_VERSION"
+    printf 'env_sha256='
+    env | grep -v -E '^(_|PWD|OLDPWD|SHLVL|HOSTNAME)=' | LC_ALL=C sort | sha256sum | cut -d' ' -f1
+    printf 'java_toolchain=%s|%s|%s|%s|%s\n' "$JAVA_HOME" "$MAVEN_HOME" "$LANG" "$TZ" "$PATH"
+    if [[ $project == /OpenRefine ]];then
+        printf 'first_runtime_jars=%s\n' "$(find main/webapp/WEB-INF/lib -name '*.jar' -type f 2>/dev/null | wc -l || true)"
+    fi
+    printf 'first_artifacts=%s\n' "$(find "$target" -type f 2>/dev/null | wc -l || true)"
+else
+    printf 'patch_sha256='
+    git diff --no-ext-diff --no-color --no-renames --full-index --binary HEAD -- | sha256sum | cut -d' ' -f1
+    printf 'artifact_sha256='; sha256sum patch.txt | cut -d' ' -f1
+    printf 'classes=%s\n' "$(find "$target" -type f -name '*.class' | wc -l)"
+    if [[ $project == /OpenRefine ]]; then
+        printf 'runtime_jars=%s\n' "$(find main/webapp/WEB-INF/lib -name '*.jar' -type f | wc -l)"
+        printf 'libfs=%s\n' "$(stat -f -c %T main/webapp/WEB-INF/lib)"
+    fi
+    printf 'targetfs=%s\n' "$(stat -f -c %T "$target")"
+fi

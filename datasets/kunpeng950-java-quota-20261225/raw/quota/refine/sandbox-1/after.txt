@@ -1,0 +1,19 @@
+mount_/OpenRefine=tmpfs
+mount_/tmp=tmpfs
+mount_/root/.m2=tmpfs
+identity=uid=53049(native55_53049) gid=50700(native55) groups=50700(native55)
+allowed=0-1
+allowed_mems=0
+mem=3992068
+head=307d8bf9147c1fb41b8013efb5fe14d9cb490277
+kernel=6.6.0-cube.bm.guest.003
+clock_sha256=0d501d1bd2d204ec4703fe6d2f6e1c383bddcfcc772d6dafb50f2fcc842557fe
+mem_limit=4294967296
+cpu_max=200000 100000
+oom_kill=0
+patch_sha256=d3daf461cc99734dc6d7cdd69f60614706a68bb68ee19f16b7d54690ecbe9229
+artifact_sha256=8189e99cba717c1f62f84da49186214a518e2a8c730ebffb2a10009b7fcf010e
+classes=722
+runtime_jars=86
+libfs=tmpfs
+targetfs=tmpfs

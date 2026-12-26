@@ -1,0 +1,15 @@
+{
+  "pre_exec": [
+    "entry 1798195803.704431526 0-383 0-3 default",
+    "entry 1798195803.712960741 0-383 0-3 default"
+  ],
+  "created_at": 1798195806.833048,
+  "mode": "quota",
+  "before_vm_verified": true,
+  "allow_internet_access": false,
+  "port": 49983,
+  "resources": {
+    "cpu": "2000m",
+    "mem": "4096Mi"
+  }
+}

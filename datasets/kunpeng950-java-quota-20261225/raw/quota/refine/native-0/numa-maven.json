@@ -1,0 +1,85 @@
+{
+  "policy": "quota",
+  "issues": [],
+  "policy_pages": {
+    "default": {
+      "N0": 21106,
+      "N1": 12,
+      "N3": 2,
+      "N2": 1
+    }
+  },
+  "policy_vmas": {
+    "default": 195
+  },
+  "pages": {
+    "anon": {
+      "N0": 12225,
+      "N1": 3
+    },
+    "file": {
+      "N0": 4538
+    },
+    "mixed": {
+      "N0": 3927,
+      "N1": 9,
+      "N3": 2,
+      "N2": 1
+    },
+    "shared": {
+      "N0": 416
+    },
+    "other": {}
+  },
+  "mapmax_gt1_pages": {
+    "N0": 511
+  },
+  "memory_numa_stat": {
+    "total": {
+      "N0": 15447,
+      "N1": 173154,
+      "N2": 0,
+      "N3": 0
+    },
+    "file": {
+      "N0": 0,
+      "N1": 0,
+      "N2": 0,
+      "N3": 0
+    },
+    "anon": {
+      "N0": 15447,
+      "N1": 173154,
+      "N2": 0,
+      "N3": 0
+    },
+    "unevictable": {
+      "N0": 0,
+      "N1": 0,
+      "N2": 0,
+      "N3": 0
+    }
+  },
+  "cpus_allowed": "0-383",
+  "mems_allowed": "0-3",
+  "cpuset_cpus": "0-383",
+  "cpuset_mems": "0-3",
+  "effective_mems": "0-3",
+  "effective_cpus": "0-383",
+  "cpu": {
+    "cpus": "0-383",
+    "mems": "0-3",
+    "quota_us": 200000,
+    "period_us": 100000,
+    "cpu_ns": 2832245250,
+    "nr_periods": 22,
+    "nr_throttled": 4,
+    "throttled_time": 87206870
+  },
+  "kernel_page_sizes_kb": [
+    4
+  ],
+  "capture": "maven",
+  "timestamp": 1798196195.5197756,
+  "process": "java"
+}

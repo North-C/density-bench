@@ -1,0 +1,19 @@
+{
+  "image": "sha256:1ac3b3a933a76df85d38e5c5daf79c99158d36b14777bb94ca8fa6eef156d693",
+  "settings": {
+    "Runtime": "runc",
+    "Memory": 4294967296,
+    "MemorySwap": 4294967296,
+    "PidsLimit": 1024,
+    "NetworkMode": "none",
+    "CpusetCpus": "",
+    "CpusetMems": "",
+    "CpuQuota": 200000,
+    "CpuPeriod": 100000,
+    "Tmpfs": {
+      "/OpenRefine": "rw,exec,nosuid,nodev,size=2g,mode=0755",
+      "/root": "rw,exec,nosuid,nodev,size=2g,mode=0755",
+      "/tmp": "rw,exec,nosuid,nodev,size=2g,mode=0755"
+    }
+  }
+}

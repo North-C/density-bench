@@ -1,0 +1,17 @@
+mount_/mssql-jdbc=tmpfs
+mount_/tmp=tmpfs
+mount_/root/.m2=tmpfs
+identity=uid=53049(native55_53049) gid=50700(native55) groups=50700(native55)
+allowed=0-1
+allowed_mems=0
+mem=3992068
+head=7ffc2f0b5c7b88269c7603f5e3faeb1470fd44ea
+kernel=6.6.0-cube.bm.guest.003
+clock_sha256=0d501d1bd2d204ec4703fe6d2f6e1c383bddcfcc772d6dafb50f2fcc842557fe
+mem_limit=4294967296
+cpu_max=200000 100000
+oom_kill=0
+patch_sha256=9559a0c6faeb5bb61e9a7d2397e7ad0dc60ccdd13fcc079b81a6fa6c51e68ca4
+artifact_sha256=df24bf7cf96057f23199039d15a291ef417372bef83e74ba0c8d9e2fb7552c0e
+classes=421
+targetfs=tmpfs

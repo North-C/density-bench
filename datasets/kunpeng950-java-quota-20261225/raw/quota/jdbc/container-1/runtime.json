@@ -1,0 +1,19 @@
+{
+  "image": "sha256:0422778b3bafa067a853eb8d6550fe118094a01268a9f9e8cb859ca47bb7bf13",
+  "settings": {
+    "Runtime": "runc",
+    "Memory": 4294967296,
+    "MemorySwap": 4294967296,
+    "PidsLimit": 1024,
+    "NetworkMode": "none",
+    "CpusetCpus": "",
+    "CpusetMems": "",
+    "CpuQuota": 200000,
+    "CpuPeriod": 100000,
+    "Tmpfs": {
+      "/mssql-jdbc": "rw,exec,nosuid,nodev,size=2g,mode=0755",
+      "/root": "rw,exec,nosuid,nodev,size=2g,mode=0755",
+      "/tmp": "rw,exec,nosuid,nodev,size=2g,mode=0755"
+    }
+  }
+}

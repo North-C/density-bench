@@ -1,0 +1,78 @@
+{
+  "policy": "quota",
+  "issues": [],
+  "policy_pages": {
+    "default": {
+      "N2": 398,
+      "N1": 475
+    }
+  },
+  "policy_vmas": {
+    "default": 24
+  },
+  "pages": {
+    "anon": {
+      "N2": 36
+    },
+    "file": {
+      "N2": 327,
+      "N1": 475
+    },
+    "mixed": {
+      "N2": 28
+    },
+    "shared": {
+      "N2": 7
+    },
+    "other": {}
+  },
+  "mapmax_gt1_pages": {},
+  "memory_numa_stat": {
+    "total": {
+      "N0": 0,
+      "N1": 0,
+      "N2": 27156,
+      "N3": 0
+    },
+    "file": {
+      "N0": 0,
+      "N1": 0,
+      "N2": 2,
+      "N3": 0
+    },
+    "anon": {
+      "N0": 0,
+      "N1": 0,
+      "N2": 27154,
+      "N3": 0
+    },
+    "unevictable": {
+      "N0": 0,
+      "N1": 0,
+      "N2": 0,
+      "N3": 0
+    }
+  },
+  "cpus_allowed": "0-383",
+  "mems_allowed": "0-3",
+  "cpuset_cpus": "0-383",
+  "cpuset_mems": "0-3",
+  "effective_mems": "0-3",
+  "effective_cpus": "0-383",
+  "cpu": {
+    "cpus": "0-383",
+    "mems": "0-3",
+    "quota_us": 200000,
+    "period_us": 100000,
+    "cpu_ns": 193760620,
+    "nr_periods": 2,
+    "nr_throttled": 0,
+    "throttled_time": 0
+  },
+  "kernel_page_sizes_kb": [
+    4
+  ],
+  "capture": "prepared",
+  "timestamp": 1798195966.5451376,
+  "process": "worker"
+}
