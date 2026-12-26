@@ -1,4 +1,4 @@
-"""Check replay work against frozen Kunpeng references. Does not score timings."""
+"""Check replay work against frozen ARM64 references. Does not score timings."""
 import argparse
 import csv
 import hashlib
