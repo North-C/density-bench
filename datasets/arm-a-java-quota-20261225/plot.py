@@ -108,7 +108,7 @@ def span(env):
 fig.text(.035, 1 - .41 / height, "图 1    两项 Java 回放的内部耗时中位数相对裸机的变化"
          f"       普通容器 {span('container')}       单沙箱 {span('sandbox')}", weight=600, size=16)
 scope = "不绑核、不限内存节点"
-fig.text(.035, 1 - .79 / height, f"鲲鹏 950   /   {scope}   /   每实例配额 2 CPU、4 GiB 内存   /   "
+fig.text(.035, 1 - .79 / height, f"ARM 机型 A   /   {scope}   /   每实例配额 2 CPU、4 GiB 内存   /   "
          "tmpfs、离线、无模拟等待   /   每组预热 1 次，正式回放 6 次，三种环境的六种顺序各用一次",
          color="#456174", size=10.5)
 fig.legend(loc="center left", bbox_to_anchor=(.025, 1 - 1.15 / height), ncol=3, frameon=False, columnspacing=1.25)
@@ -181,7 +181,7 @@ def plot_breakdown():
     headline = ("单沙箱相对裸机的额外耗时主要集中在 Maven 步骤" if main
                 else "不绑核时单沙箱与裸机回放的分项耗时差异")
     fig.text( .035, .925, "图 2    " + headline, weight=600, size=16)
-    fig.text(.035, .862, "鲲鹏 950   /   不绑核、不限内存节点   /   配额 2 CPU、4 GiB   /   tmpfs、离线、无模拟等待   /   "
+    fig.text(.035, .862, "ARM 机型 A   /   不绑核、不限内存节点   /   配额 2 CPU、4 GiB   /   tmpfs、离线、无模拟等待   /   "
              "每组预热 1 次，正式 6 轮。每轮用单沙箱时间减去裸机时间，再对六轮差值取均值。", size=10.6, color="#456174")
     fig.text(.035, .117, "正值表示单沙箱更慢。合计按未舍入数据计算，显示值相加可能有尾差。其他 Java 包含直接执行 java、javac 的步骤。"
              "两根合计柱的误差线表示同轮差值的样本标准差。", size=10.6, color="#456174")

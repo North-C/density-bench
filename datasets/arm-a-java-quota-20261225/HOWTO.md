@@ -1,4 +1,4 @@
-# 鲲鹏 950 单实例回放数据复算
+# ARM 机型 A 单实例回放数据复算
 
 [结果说明](RESULTS.md) · [耗时对照图](comparison.png) · [差额拆解图](decomposition.png)
 
@@ -30,4 +30,4 @@ uv run --no-project --with matplotlib python plot.py
 - [runs.csv](runs.csv) 和 [steps.csv](steps.csv) 包含 42 次回放及 2,205 个步骤。[pairs.csv](pairs.csv) 使用同项目同轮次的差值。图 2 中每一项是先按轮相减再取均值，便于分项相加。[order_summary.csv](order_summary.csv) 按每轮执行位置分层，每个位置只有 2 个样本。
 - [cpu.csv](cpu.csv) 汇总每条正式轨迹的宿主 cgroup 计数增量。`host_cpu_s` 来自 `cpuacct.usage` 增量，`throttled_pct` 按每条轨迹的 `nr_throttled` 增量除以 `nr_periods` 增量乘 100 计算。`throttled_s` 将 `throttled_time` 增量从纳秒换为秒。限流次数与执行周期的比值不能解读为等待时间占比。沙箱侧计的是宿主虚拟机进程组，无法单独分离客体 Java 进程。计数定义见 [Linux 6.6 CPU 带宽控制文档](https://docs.kernel.org/6.6/scheduler/sched-bwc.html)。
 - [host.csv](host.csv) 记录回放期间的 CPU 掩码、内存节点、配额、负载和换页计数。[numa.csv](numa.csv) 记录宿主进程的内存策略与节点驻留页。未绑定 CPU 时，节点 0 仅是四个可用节点之一。驻留页数不能直接推算访问流量。
-- 原始数据按 `raw/quota/项目/环境-序号` 存放。运行计划与输入摘要见 `plan.json`，校准退出状态及补丁摘要见 `reference.json`。复算包不包含命令输出全文、主机专用模板标识、镜像和依赖。随附执行源文件用于核对测试代码摘要。完整重跑依赖匹配的鲲鹏拓扑、离线镜像、回放套件和本机沙箱平台。
+- 原始数据按 `raw/quota/项目/环境-序号` 存放。运行计划与输入摘要见 `plan.json`，校准退出状态及补丁摘要见 `reference.json`。复算包不包含命令输出全文、主机专用模板标识、镜像和依赖。随附执行源文件用于核对测试代码摘要。完整重跑依赖匹配的 ARM 机型 A 的拓扑、离线镜像、回放套件和本机沙箱平台。
