@@ -10,6 +10,17 @@
 
 本机还需 Git、支持静态链接的 GCC 和 GNU 工具。使用可信、路径简单且由操作者控制的完整 Git 工作区。镜像、模板和输入需预先准备好。x86 机型 B 已运行过整理前的执行代码。当前目录和分阶段检查只经过离线验证。ARM 机型 A 尚未用共用执行器做真机验证。
 
+### 上机前核对
+
+| 项目 | 执行器要求 |
+| --- | --- |
+| CPU 与调度 | 存在 CPU 频率策略，全核为 `performance`，允许使用逻辑 CPU 0–383，内存节点范围与机型相符 |
+| 平台 | 本机 CubeAPI 端口 3000、单节点健康查询端口 3010、客体命令端口 49983 可用，节点健康且可调度 |
+| 空闲状态 | 无其他活跃沙箱，1 分钟负载小于 25，入口采样 2 秒内整机 CPU 忙碌占比低于 6% |
+| 容量 | 可用内存大于 80 GiB，根分区余量大于 6 GiB，实验目录余量大于 22 GiB，共享内存仍有余量。另需预留镜像解包空间 |
+
+不满足条件就暂停并记录原因。不要修改共享机器的调速策略、清缓存或停止其他任务。
+
 ## 输入对应关系
 
 以下命令在全新克隆的仓库根目录执行，使用 Bash。无需旧工程或其余 53 项轨迹。准备阶段只使用已获授权的输入，原件可能包含完整操作历史，不得提交。
@@ -42,7 +53,7 @@ python3 -B runners/java-single/prepare_inputs.py "$JAVA_SETTINGS_BASE" --arch "$
 
 在获准联网时，对上一步的两份完整引用分别执行 `docker pull "$IMAGE"`。离线部署时导入同摘要的镜像，确认 `docker image inspect "$IMAGE"` 能按摘要查到正确架构的镜像且 `RepoDigests` 匹配。普通标签或只有镜像 ID 的副本不能代替摘要。请平台管理员用对应镜像准备两份 READY 模板，分别限 2 vCPU、4 GiB。模板 ID 和平台版本文件因机器而异，不能照搬其他测试机的取值。
 
-在同一个 Bash 会话中设置两个实际模板 ID 和平台版本文件的绝对路径。准备脚本不联网，不创建沙箱，也不覆盖内容不同的目标文件。若工作区已用于其他负载，请使用新的克隆。
+两个模板 ID 须不同，均以 `tpl-` 开头，余下字符限英文字母、数字、下划线或短横线。使用平台安装记录提供的版本文件，首行须为实际部署版本。准备脚本不联网，不创建沙箱，也不覆盖内容不同的目标文件。若工作区已用于其他负载，请使用新的克隆。
 
 ```bash
 : "${JDBC_TEMPLATE:?填写 JDBC 模板 ID}" "${REFINE_TEMPLATE:?填写 OpenRefine 模板 ID}"
@@ -58,7 +69,22 @@ python3 -B runners/java-single/prepare_inputs.py "$JAVA_SETTINGS_BASE" --arch "$
 
 ### 3. 构建裸机文件系统
 
-仅在可信、独占的测试机上以 root 执行。核对组号 50700 和用户号 53049 未占用。解包复用既有工具，显式指定两项任务。该步骤创建临时 Docker 容器用于导出文件系统，结束时移除。若失败，请保留诊断记录，在新工作区排除问题后重试。
+仅在可信、独占的测试机上以 root 执行。切换用户后回到同一仓库根目录，重新激活该机受信任的 Python 3.11 环境。根据实验卡恢复 `experiment` 和两个绝对路径，避免因 `HOME` 改变而读错输入。核实工作区归属及 Git 提交，禁止用全局信任设置绕过目录检查。以下检查和后续操作使用同一 Bash 会话。
+
+```bash
+set -euo pipefail
+: "${experiment:?恢复实验名}" "${JAVA_SETTINGS_BASE:?恢复校准输入绝对路径}"
+: "${CUBE_VERSION_FILE:?恢复平台版本文件绝对路径}"
+export JAVA_SETTINGS_BASE CUBE_VERSION_FILE
+work="perf-results/$experiment"
+test -s "$work/preflight.json"
+test -s "$JAVA_SETTINGS_BASE/images.csv"
+test -s "$CUBE_VERSION_FILE"
+python3 -c 'import sys, importlib.metadata as m; assert sys.version_info[:2] == (3, 11) and m.version("cubesandbox") == "0.7.3"'
+git rev-parse HEAD
+```
+
+核对组号 50700 和用户号 53049 未占用。解包复用既有工具，显式指定两项任务。该步骤创建临时 Docker 容器用于导出文件系统，结束时移除。若失败，请保留诊断记录，在新工作区排除问题后重试。
 
 ```bash
 (
