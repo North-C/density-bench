@@ -477,7 +477,7 @@ def preflight(out,payload):
     print("MATCHED PREPARATION, NO TRACE EXECUTED",flush=True)
     return sig
 
-def start():
+def start(monitor):
     version=Path(os.environ["CUBE_VERSION_FILE"]).resolve(strict=True)
     inputs=dict(git_commit=experiment.revision(ROOT),workload=case,arch=arch,
                 platform=version.read_text().splitlines()[0],qemu=args.qemu,
@@ -492,6 +492,7 @@ def start():
     check(tmpl["status"]=="READY" and any(x["status"]=="READY" for x in tmpl["replicas"]),"template unavailable")
     out=OUT
     out.mkdir(mode=0o700)
+    monitor.start()
     snapshot(out/"before.json")
     localbox.no_local_boxes()
     quiet=check_quiet()
@@ -699,10 +700,10 @@ if __name__=="__main__":
     check(not OUT.exists(),"stage already exists; use a new experiment name")
     stop=threading.Event()
     monitor=threading.Thread(target=monitor_vm,args=(stop,))
-    monitor.start()
-    try:verified=start()
+    try:verified=start(monitor)
     finally:
         stop.set()
-        monitor.join()
+        if monitor.ident is not None:
+            monitor.join()
     check(not (WORK/"STOP").exists() and not (BASE/"STOP").exists(),"STOP")
     save(OUT/"verified.json",verified)
