@@ -9,7 +9,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "perf-results/native55"
-sys.path.insert(0, str(ROOT / "suite"))
+sys.path.insert(0, str(ROOT.parents[1] / "runners/density-native/suite"))
 import validate
 
 # One-based command numbers. Keep the reviewed reference fixed before a rerun.

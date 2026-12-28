@@ -1,2 +1,12 @@
 __pycache__/
 .DS_Store
+/runners/density-native/bases/
+/runners/density-native/prep/
+/runners/density-native/reference/
+/runners/density-native/x86-b/
+/runners/density-native/suite/traces/
+/runners/density-native/archive/*/*.tar.*
+/runners/density-native/results/
+/runners/density-native/*.lock
+/runners/density-native/slots.csv
+/runners/density-native/STOP
