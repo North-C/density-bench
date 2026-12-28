@@ -10,30 +10,92 @@
 
 本机还需 Git、支持静态链接的 GCC 和 GNU 工具。使用可信、路径简单且由操作者控制的完整 Git 工作区。镜像、模板和输入需预先准备好。x86 机型 B 已运行过整理前的执行代码。当前目录和分阶段检查只经过离线验证。ARM 机型 A 尚未用共用执行器做真机验证。
 
+### 上机前核对
+
+| 项目 | 执行器要求 |
+| --- | --- |
+| CPU 与调度 | 存在 CPU 频率策略，全核为 `performance`，允许使用逻辑 CPU 0–383，内存节点范围与机型相符 |
+| 平台 | 本机 CubeAPI 端口 3000、单节点健康查询端口 3010、客体命令端口 49983 可用，节点健康且可调度 |
+| 空闲状态 | 无其他活跃沙箱，1 分钟负载小于 25，入口采样 2 秒内整机 CPU 忙碌占比低于 6% |
+| 容量 | 可用内存大于 80 GiB，根分区余量大于 6 GiB，实验目录余量大于 22 GiB，共享内存仍有余量。另需预留镜像解包空间 |
+
+不满足条件就暂停并记录原因。不要修改共享机器的调速策略、清缓存或停止其他任务。
+
 ## 输入对应关系
 
-以下路径相对仓库根目录。准备前先按[实验流程](../../docs/workflow.md)固定提交，建卡并完成目标机预检，保存 `$work/preflight.json`。保持相同的 `experiment` 和 `work` 变量。
+以下命令在全新克隆的仓库根目录执行，使用 Bash。无需旧工程或其余 53 项轨迹。准备阶段只使用已获授权的输入，原件可能包含完整操作历史，不得提交。
 
-- [负载配置](../../configs/java-single.json)定义两个项目的轨迹标识、目录、步数、Maven 步骤下限、编译产物和各架构的参考摘要。运行器和验收工具共用这份配置。
-- [裸机工作目录](../density-native/README.md)下需有 `suite/traces/<轨迹标识>.json`、`prep/configured/<轨迹标识>.json`、`bases/<轨迹标识>/`。准备完成后，执行器在该工作目录创建或复用 `series.lock` 和 `fleet.lock`，与裸机并发回放互斥。
-- ARM 机型 A 使用冻结数据集内的参考。x86 机型 B 另需 `runners/density-native/x86-b/reference/<轨迹标识>.json`，摘要必须与负载配置一致。仓库未提供 x86 机型 B 的完整输入或镜像准备脚本。
-- 环境变量 `JAVA_SETTINGS_BASE` 指向本机输入目录，需有两份 `<轨迹标识>.replay.json` 和 `images.csv`。表中 `case` 对应配置的 `image_case`，`image` 为镜像摘要，`template_id` 为本机就绪的沙箱模板。将 `CUBE_VERSION_FILE` 设为平台版本文件的绝对路径，首行应为版本号。两个路径均使用绝对路径。
-- 同名的精简轨迹与校准时使用的原始文件摘要不同，不能直接替换。请向数据提供方取得校准用的离线输入，原始文件的 SHA-256 应与 [JDBC 参考](../../datasets/arm-a-java-quota-20261225/raw/quota/jdbc/reference.json)或 [OpenRefine 参考](../../datasets/arm-a-java-quota-20261225/raw/quota/refine/reference.json)中的 `source_sha256` 一致。
+### 1. 核对离线输入
 
-### 按架构准备镜像
+向数据提供方取得下列文件，放在仓库外可写的专用目录。不要用同名精简轨迹替换校准原件。两项任务的步数、转换后校验值、源码提交、镜像和参考摘要见[负载配置](../../configs/java-single.json)。
 
-从仓库根目录运行下面的命令，列出本机对应的两份镜像引用。输出的三列依次为项目、`images.csv` 使用的项目名和带摘要的镜像地址。该命令只读配置，不连接镜像仓库。
-
-```sh
-python3 -B - <<'PYTHON'
-import json, platform
-from pathlib import Path
-for case, spec in json.loads(Path("configs/java-single.json").read_text()).items():
-    print(case, spec["image_case"], spec["images"][platform.machine()])
-PYTHON
+```text
+java-inputs/
+├── microsoft__mssql-jdbc-1838.replay.json
+├── openrefine__openrefine-6161.replay.json
+└── x86-b/reference/                         # 仅 x86_64 需要
+    ├── microsoft__mssql-jdbc-1838.json
+    └── openrefine__openrefine-6161.json
 ```
 
-在获准联网的准备阶段，对每份引用执行 `docker pull "$IMAGE"`，其中 `IMAGE` 为第三列完整地址。离线部署时由输入提供方交付同摘要的镜像。确认本地镜像的 `RepoDigests` 含有对应摘要，使用同一镜像创建 2 vCPU、4 GiB 的沙箱模板，再把 `@` 后的 `sha256:…` 与实际模板 ID 写入 `images.csv`。模板 ID 只在目标平台有效。镜像就绪后仍需要上文列出的裸机工作区和校准输入。
+ARM 参考随冻结数据集提供。将 `JAVA_SETTINGS_BASE` 换成实际输入目录的绝对路径。先在不连接平台的情况下核对输入。准备机与目标机架构不同时，把 `arch` 显式设为 `x86_64` 或 `aarch64`。验证成功后输出两个项目的镜像引用。
+
+```bash
+set -euo pipefail
+export JAVA_SETTINGS_BASE="$HOME/java-inputs"
+arch="$(uname -m)"
+python3 -B runners/java-single/prepare_inputs.py "$JAVA_SETTINGS_BASE" --arch "$arch" --verify-only
+```
+
+### 2. 准备本机镜像与模板
+
+按[实验流程](../../docs/workflow.md)固定完整提交，按目标机建卡并通过预检，保留 `experiment`、`work` 和 `$work/preflight.json`。以下步骤仅在获准的 Linux 测试机上执行。SDK 固定为 `cubesandbox==0.7.3`，与并发测试的虚拟环境分开。确认有 GNU tar、Git、静态编译工具、Docker、CubeSandbox 本机服务及 `cubecli`、`cubemastercli`，解包前工作盘至少剩余 25 GiB。
+
+在获准联网时，对上一步的两份完整引用分别执行 `docker pull "$IMAGE"`。离线部署时导入同摘要的镜像，确认 `docker image inspect "$IMAGE"` 能按摘要查到正确架构的镜像且 `RepoDigests` 匹配。普通标签或只有镜像 ID 的副本不能代替摘要。请平台管理员用对应镜像准备两份 READY 模板，分别限 2 vCPU、4 GiB。模板 ID 和平台版本文件因机器而异，不能照搬其他测试机的取值。
+
+两个模板 ID 须不同，均以 `tpl-` 开头，余下字符限英文字母、数字、下划线或短横线。使用平台安装记录提供的版本文件，首行须为实际部署版本。准备脚本不联网，不创建沙箱，也不覆盖内容不同的目标文件。若工作区已用于其他负载，请使用新的克隆。
+
+```bash
+: "${JDBC_TEMPLATE:?填写 JDBC 模板 ID}" "${REFINE_TEMPLATE:?填写 OpenRefine 模板 ID}"
+: "${CUBE_VERSION_FILE:?指定首行记录部署版本的文件}"
+export CUBE_VERSION_FILE
+test -s "$CUBE_VERSION_FILE"
+arch="$(uname -m)"
+python3 -B runners/java-single/prepare_inputs.py "$JAVA_SETTINGS_BASE" --arch "$arch" \
+  --jdbc-template "$JDBC_TEMPLATE" --refine-template "$REFINE_TEMPLATE"
+```
+
+脚本在输入目录生成 `images.csv`，在 `runners/density-native/` 内生成 `prep/catalog.json`、`suite/traces/` 两份转换轨迹及适用的 x86 参考文件。它先按架构验证参考文件，再核对原件和转换后的完整摘要。模板与镜像在目标机上的实际状态仍需在空实例检查时核实。
+
+### 3. 构建裸机文件系统
+
+仅在可信、独占的测试机上以 root 执行。切换用户后回到同一仓库根目录，重新激活该机受信任的 Python 3.11 环境。根据实验卡恢复 `experiment` 和两个绝对路径，避免因 `HOME` 改变而读错输入。核实工作区归属及 Git 提交，禁止用全局信任设置绕过目录检查。以下检查和后续操作使用同一 Bash 会话。
+
+```bash
+set -euo pipefail
+: "${experiment:?恢复实验名}" "${JAVA_SETTINGS_BASE:?恢复校准输入绝对路径}"
+: "${CUBE_VERSION_FILE:?恢复平台版本文件绝对路径}"
+export JAVA_SETTINGS_BASE CUBE_VERSION_FILE
+work="perf-results/$experiment"
+test -s "$work/preflight.json"
+test -s "$JAVA_SETTINGS_BASE/images.csv"
+test -s "$CUBE_VERSION_FILE"
+python3 -c 'import sys, importlib.metadata as m; assert sys.version_info[:2] == (3, 11) and m.version("cubesandbox") == "0.7.3"'
+git rev-parse HEAD
+```
+
+核对组号 50700 和用户号 53049 未占用。解包复用既有工具，显式指定两项任务。该步骤创建临时 Docker 容器用于导出文件系统，结束时移除。若失败，请保留诊断记录，在新工作区排除问题后重试。
+
+```bash
+(
+  cd runners/density-native
+  cases=(microsoft__mssql-jdbc-1838 openrefine__openrefine-6161)
+  python3 -B suite/prepare.py extract --root "$PWD" "${cases[@]}"
+  python3 -B suite/seed.py "${cases[@]}"
+)
+```
+
+确认 `bases/` 下有两份文件系统、`prep/configured/` 下有两份配置。准备与测量之间不要变更代码、输入或模板。
 
 ## 按阶段运行
 

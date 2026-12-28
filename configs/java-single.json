@@ -1,6 +1,7 @@
 {
   "jdbc": {
     "instance_id": "microsoft__mssql-jdbc-1838",
+    "source_commit": "7ffc2f0b5c7b88269c7603f5e3faeb1470fd44ea",
     "image_case": "mssql",
     "workdir": "/mssql-jdbc",
     "steps": 56,
@@ -22,6 +23,7 @@
   },
   "refine": {
     "instance_id": "openrefine__openrefine-6161",
+    "source_commit": "307d8bf9147c1fb41b8013efb5fe14d9cb490277",
     "image_case": "refine",
     "workdir": "/OpenRefine",
     "steps": 49,
