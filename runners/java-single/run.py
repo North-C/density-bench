@@ -67,9 +67,7 @@ def snapshot(path,against=None,pid=None):
     if against:cmd.extend(["--against",str(against)])
     if pid:cmd.extend(["--pid",str(pid)])
     subprocess.run(cmd,check=True)
-    data=json.loads(path.read_text())
-    for k in expected.keys()-{"time","scaling_cur_freq","loadavg","mem_available_kib","manual"}:
-        check(data[k]==expected[k],"preflight drift: "+k)
+    experiment.verify_snapshot(path,expected)
 
 def monitor_vm(stop):
     if not args.qemu:return

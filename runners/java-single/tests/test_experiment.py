@@ -45,6 +45,19 @@ class ExperimentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             require()
 
+    def test_snapshot_requires_the_same_manual_evidence_but_allows_load_changes(self):
+        baseline = {"loadavg": "0.1", "prefetch": None, "manual": {"prefetch": "firmware, enabled"}}
+        path = self.trial / "before.json"
+        path.write_text(json.dumps(dict(baseline, loadavg="0.4", memory_limit_bytes="4096")))
+        experiment.verify_snapshot(path, baseline)
+        path.write_text(json.dumps(dict(baseline, manual={})))
+        with self.assertRaisesRegex(ValueError, "manual"):
+            experiment.verify_snapshot(path, baseline)
+        del baseline["prefetch"]
+        path.write_text(json.dumps(baseline))
+        with self.assertRaisesRegex(ValueError, "prefetch"):
+            experiment.verify_snapshot(path, dict(baseline, prefetch=None))
+
     def test_rejects_sample_from_another_plan(self):
         sample = self.trial / "native-0"
         sample.mkdir()
