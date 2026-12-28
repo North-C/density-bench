@@ -39,6 +39,14 @@ def revision(root):
     return git("rev-parse", "HEAD")
 
 
+def verify_snapshot(path, expected):
+    """Apply the same host baseline to live checks and offline review."""
+    actual = json.loads(path.read_text())
+    for key in expected.keys() - VOLATILE:
+        if key not in actual or actual[key] != expected[key]:
+            raise ValueError(f"{path.name}: missing or changed {key}")
+
+
 def require_stage(raw, stage, case, inputs):
     previous = raw / f"{stage}-{case}"
     plan = json.loads((previous / "plan.json").read_text())
@@ -51,10 +59,7 @@ def require_stage(raw, stage, case, inputs):
             raise ValueError(f"{key} changed since {stage} for {case}")
     expected = json.loads((raw.parent / "preflight.json").read_text())
     for name in ("before.json", "after.json"):
-        actual = json.loads((previous / name).read_text())
-        for key in expected.keys() - VOLATILE:
-            if actual[key] != expected[key]:
-                raise ValueError(f"{stage} {case}: {name} changed {key}")
+        verify_snapshot(previous / name, expected)
     return previous
 
 
