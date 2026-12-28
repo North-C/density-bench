@@ -1,2 +1,20 @@
 __pycache__/
 .DS_Store
+
+# Private experiment cards, environmental evidence and raw outputs
+/perf-results/*
+!/perf-results/native55/
+/perf-results/native55/*
+!/perf-results/native55/kp/
+!/perf-results/native55/suite/
+/runners/java-single/meter
+/runners/density-native/bases/
+/runners/density-native/prep/
+/runners/density-native/reference/
+/runners/density-native/x86-b/
+/runners/density-native/suite/traces/
+/runners/density-native/archive/*/*.tar.*
+/runners/density-native/results/
+/runners/density-native/*.lock
+/runners/density-native/slots.csv
+/runners/density-native/STOP

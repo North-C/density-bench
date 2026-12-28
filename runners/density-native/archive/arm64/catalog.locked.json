@@ -1,0 +1,499 @@
+{
+  "aftership__clickhouse-sql-parser-128": {
+    "arch": "arm64",
+    "commit": "8bea76f",
+    "digest": "sha256:d43bad6d3269ecb1e2667798895322a1818821214d71906cf423f421dace5d3c",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-aftership-clickhouse-sql-parser:128-8bea76f",
+    "instance_id": "aftership__clickhouse-sql-parser-128",
+    "language": "go",
+    "workdir": "/clickhouse-sql-parser"
+  },
+  "alangpierce__sucrase-800": {
+    "arch": "arm64",
+    "commit": "328cc66",
+    "digest": "sha256:6c05af91cdb7981abf5a651547517a5a9144039b87873cf161bd89231e9a909e",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-alangpierce-sucrase:800-328cc66",
+    "instance_id": "alangpierce__sucrase-800",
+    "language": "ts",
+    "workdir": "/sucrase"
+  },
+  "alecthomas__kong-169": {
+    "arch": "arm64",
+    "commit": "9c81441",
+    "digest": "sha256:21e1d24285dbf1352caf4f23d3d1873e1f50b1c99c5f2f8bb6efb6df8a911c17",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-alecthomas-kong:169-9c81441",
+    "instance_id": "alecthomas__kong-169",
+    "language": "go",
+    "workdir": "/kong"
+  },
+  "apigee__registry-1142": {
+    "arch": "arm64",
+    "commit": "6e76c8a",
+    "digest": "sha256:300b8f9f70397c9fef8b139ce83c50a297ac31270de805cdaee1213d28466ef0",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-apigee-registry:1142-6e76c8a",
+    "instance_id": "apigee__registry-1142",
+    "language": "go",
+    "workdir": "/registry"
+  },
+  "aquasecurity__tfsec-969": {
+    "arch": "arm64",
+    "commit": "8808315",
+    "digest": "sha256:2de00dbf0235a30750973ff90ad56fff841891bdd741fe02c5ec15f922464ecc",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-aquasecurity-tfsec:969-8808315",
+    "instance_id": "aquasecurity__tfsec-969",
+    "language": "go",
+    "workdir": "/tfsec"
+  },
+  "auth0__auth0-spa-js-341": {
+    "arch": "arm64",
+    "commit": "6192758",
+    "digest": "sha256:b380f657961558299e282790abbd3d6d97c5b51d09dc7dfe71e985f55a0688af",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-auth0-auth0-spa-js:341-6192758",
+    "instance_id": "auth0__auth0-spa-js-341",
+    "language": "ts",
+    "workdir": "/auth0-spa-js"
+  },
+  "bombsimon__wsl-108": {
+    "arch": "arm64",
+    "commit": "bbddf87",
+    "digest": "sha256:da80167441c3314317b9665340f3783f63d3263a0c21cf552ac50da115a2306a",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-bombsimon-wsl:108-bbddf87",
+    "instance_id": "bombsimon__wsl-108",
+    "language": "go",
+    "workdir": "/wsl"
+  },
+  "bombsimon__wsl-173": {
+    "arch": "arm64",
+    "commit": "9bcfb87",
+    "digest": "sha256:07c7679d10502cbd4baf9943273c6150f42c19d3a2eea7c3e961af5eb955163e",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-bombsimon-wsl:173-9bcfb87",
+    "instance_id": "bombsimon__wsl-173",
+    "language": "go",
+    "workdir": "/wsl"
+  },
+  "caarlos0__env-223": {
+    "arch": "arm64",
+    "commit": "863e59d",
+    "digest": "sha256:023b74670445b3945342f1757c3220e960c7fb20252e776ca2ad913627da0341",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-caarlos0-env:223-863e59d",
+    "instance_id": "caarlos0__env-223",
+    "language": "go",
+    "workdir": "/env"
+  },
+  "capricorn86__happy-dom-824": {
+    "arch": "arm64",
+    "commit": "fdbfc53",
+    "digest": "sha256:da5183b49ed30ac57496f2da046143f5b5480e0cccc93704d3f6e5e2e2f82449",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-capricorn86-happy-dom:824-fdbfc53",
+    "instance_id": "capricorn86__happy-dom-824",
+    "language": "ts",
+    "workdir": "/happy-dom"
+  },
+  "ceph__go-ceph-889": {
+    "arch": "arm64",
+    "commit": "4787861",
+    "digest": "sha256:6337c8d7f353291e7ed8187ed1c08377f29be858ff539c72797f5c58e44302c0",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-ceph-go-ceph:889-4787861",
+    "instance_id": "ceph__go-ceph-889",
+    "language": "go",
+    "workdir": "/go-ceph"
+  },
+  "cerbos__cerbos-1655": {
+    "arch": "arm64",
+    "commit": "a7d5e37",
+    "digest": "sha256:8b9fd957a4f5f31b3bdbac69222f284505a8624fbffe1fbac1244cbded772e73",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-cerbos-cerbos:1655-a7d5e37",
+    "instance_id": "cerbos__cerbos-1655",
+    "language": "go",
+    "workdir": "/cerbos"
+  },
+  "cometbft__cometbft-3045": {
+    "arch": "arm64",
+    "commit": "fec9682",
+    "digest": "sha256:4a64ebe31a87a3c0c6907755d4047ee645b03af12996601c0ca71e6341c2587c",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-cometbft-cometbft:3045-fec9682",
+    "instance_id": "cometbft__cometbft-3045",
+    "language": "go",
+    "workdir": "/cometbft"
+  },
+  "containrrr__watchtower-1784": {
+    "arch": "arm64",
+    "commit": "9180e95",
+    "digest": "sha256:3566b0563ee344c824ceb91eaa34ab79258b4a488bed942f5196d75a63bd60b5",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-containrrr-watchtower:1784-9180e95",
+    "instance_id": "containrrr__watchtower-1784",
+    "language": "go",
+    "workdir": "/watchtower"
+  },
+  "datreeio__datree-401": {
+    "arch": "arm64",
+    "commit": "799d634",
+    "digest": "sha256:e34bb08b8266199ad0de2a45dacd16d2ac3e497fe6a97a62b74de4956cf07d69",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-datreeio-datree:401-799d634",
+    "instance_id": "datreeio__datree-401",
+    "language": "go",
+    "workdir": "/datree"
+  },
+  "editorconfig-checker__editorconfig-checker-126": {
+    "arch": "arm64",
+    "commit": "01235e1",
+    "digest": "sha256:edb3167a367d3b22eb5cabbc3699426d435a887dcb774159faeac5c608876d60",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-editorconfig-checker-editorconfig-checker:126-01235e1",
+    "instance_id": "editorconfig-checker__editorconfig-checker-126",
+    "language": "go",
+    "workdir": "/editorconfig-checker"
+  },
+  "fabien0102__ts-to-zod-240": {
+    "arch": "arm64",
+    "commit": "16b5ce6",
+    "digest": "sha256:bddff4cad293733f9ac962f48eafd247ae9bf63f193b35dc9b3c8248bba31f0f",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-fabien0102-ts-to-zod:240-16b5ce6",
+    "instance_id": "fabien0102__ts-to-zod-240",
+    "language": "ts",
+    "workdir": "/ts-to-zod"
+  },
+  "fhir__sushi-439": {
+    "arch": "arm64",
+    "commit": "3cf43a3",
+    "digest": "sha256:382e4a4bf4971fb0d15ae3443a2d54763d2fb4027a396affd60c33cb8cee3fa7",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-fhir-sushi:439-3cf43a3",
+    "instance_id": "fhir__sushi-439",
+    "language": "ts",
+    "workdir": "/sushi"
+  },
+  "fhir__sushi-513": {
+    "arch": "arm64",
+    "commit": "709158e",
+    "digest": "sha256:fd01c9574ef2432008bea084cd85b0d19a87f7bd4656d3912c642de9ff8c85e3",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-fhir-sushi:513-709158e",
+    "instance_id": "fhir__sushi-513",
+    "language": "ts",
+    "workdir": "/sushi"
+  },
+  "formidablelabs__urql-410": {
+    "arch": "arm64",
+    "commit": "f7e207b",
+    "digest": "sha256:ecf85f644394868664367c862ec5da9d8d5e9822f0e92a02d24fadeb22d7b531",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-formidablelabs-urql:410-f7e207b",
+    "instance_id": "formidablelabs__urql-410",
+    "language": "ts",
+    "workdir": "/urql"
+  },
+  "gavv__httpexpect-230": {
+    "arch": "arm64",
+    "commit": "ad7be84",
+    "digest": "sha256:7949479ee20fe0d9a4ac5738383e3ba2ea8320b4338906c025bbc85b6a77d238",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-gavv-httpexpect:230-ad7be84",
+    "instance_id": "gavv__httpexpect-230",
+    "language": "go",
+    "workdir": "/httpexpect"
+  },
+  "goadesign__goa-3127": {
+    "arch": "arm64",
+    "commit": "5af5c8a",
+    "digest": "sha256:bf488a05de2bc38540c8051eb26d4fbbedc26b5312ccb738bbce89647c62eefb",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-goadesign-goa:3127-5af5c8a",
+    "instance_id": "goadesign__goa-3127",
+    "language": "go",
+    "workdir": "/goa"
+  },
+  "goadesign__goa-3497": {
+    "arch": "arm64",
+    "commit": "e41215d",
+    "digest": "sha256:55f54b352314deb766372b995113b9d4a0c02012f1fb0b52ba5fc01c52c2e2f5",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-goadesign-goa:3497-e41215d",
+    "instance_id": "goadesign__goa-3497",
+    "language": "go",
+    "workdir": "/goa"
+  },
+  "googleapis__java-storage-2661": {
+    "arch": "arm64",
+    "commit": "53fbba7",
+    "digest": "sha256:a78400a26ac7f33b35ebcea38d40d1464fbcc524692bd7309057ebe00b4e69bf",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-googleapis-java-storage:2661-53fbba7",
+    "instance_id": "googleapis__java-storage-2661",
+    "language": "java",
+    "workdir": "/java-storage"
+  },
+  "hetznercloud__hcloud-go-45": {
+    "arch": "arm64",
+    "commit": "482fc40",
+    "digest": "sha256:a5dc30becf0b51e10942ac96f3caa21939b42f23927639e2a98c4ec29ecb9fdc",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-hetznercloud-hcloud-go:45-482fc40",
+    "instance_id": "hetznercloud__hcloud-go-45",
+    "language": "go",
+    "workdir": "/hcloud-go"
+  },
+  "hipparchus-math__hipparchus-266": {
+    "arch": "arm64",
+    "commit": "1681d1b",
+    "digest": "sha256:c837daa61d2c3cbc96519ec2c4cde956a6af3bf08a5d8d7875598e1e8084867d",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-hipparchus-math-hipparchus:266-1681d1b",
+    "instance_id": "hipparchus-math__hipparchus-266",
+    "language": "java",
+    "workdir": "/hipparchus"
+  },
+  "jhipster__generator-jhipster-9405": {
+    "arch": "arm64",
+    "commit": "637aafb",
+    "digest": "sha256:ae289dafb5ff3d5bf715c2028d116dc5d9e301fc975cfdd8cdbaf005c8f7efcc",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-jhipster-generator-jhipster:9405-637aafb",
+    "instance_id": "jhipster__generator-jhipster-9405",
+    "language": "ts",
+    "workdir": "/generator-jhipster"
+  },
+  "ktsn__vuex-smart-module-243": {
+    "arch": "arm64",
+    "commit": "4edbc13",
+    "digest": "sha256:695021fdbff0a69b65961d0392159444f4732e4b0827ef94818ab464e1b9d31e",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-ktsn-vuex-smart-module:243-4edbc13",
+    "instance_id": "ktsn__vuex-smart-module-243",
+    "language": "ts",
+    "workdir": "/vuex-smart-module"
+  },
+  "kubernetes-sigs__cloud-provider-azure-892": {
+    "arch": "arm64",
+    "commit": "46f2c54",
+    "digest": "sha256:db13f4e58d8cf594740923765cbdfdbc817c6a2df6e8f1d6b23449e6b803470d",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-kubernetes-sigs-cloud-provider-azure:892-46f2c54",
+    "instance_id": "kubernetes-sigs__cloud-provider-azure-892",
+    "language": "go",
+    "workdir": "/cloud-provider-azure"
+  },
+  "kubernetes-sigs__kwok-144": {
+    "arch": "arm64",
+    "commit": "8c0fd3e",
+    "digest": "sha256:a769b60e2c7326220a02e172df3f4c415726116e9cd38c9037572db3da398495",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-kubernetes-sigs-kwok:144-8c0fd3e",
+    "instance_id": "kubernetes-sigs__kwok-144",
+    "language": "go",
+    "workdir": "/kwok"
+  },
+  "lingui__js-lingui-807": {
+    "arch": "arm64",
+    "commit": "cbe946e",
+    "digest": "sha256:45a7efb51bea129c83d1d951e99a87b337aef00e5dbf629f21cdab799de8b2f7",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-lingui-js-lingui:807-cbe946e",
+    "instance_id": "lingui__js-lingui-807",
+    "language": "ts",
+    "workdir": "/js-lingui"
+  },
+  "microsoft__mssql-jdbc-1838": {
+    "arch": "arm64",
+    "commit": "7ffc2f0",
+    "digest": "sha256:b7c62d743e977bfc42f53e79e0a9f818a9b60d9465bbce1a38733b18510fa99c",
+    "image": "127.0.0.1:5500/java-settings-1224:mssql",
+    "instance_id": "microsoft__mssql-jdbc-1838",
+    "language": "java",
+    "settings_sha256": "c4c36f672b6580a8b49795c3e08a586b470f8869da629b741d98ebf997d0f2df",
+    "workdir": "/mssql-jdbc"
+  },
+  "mmcdole__gofeed-259": {
+    "arch": "arm64",
+    "commit": "6e8dddc",
+    "digest": "sha256:3bbb496e603b9d6f39068264dc770c75c2c6259812dce37b8b9cdb5e504b143f",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-mmcdole-gofeed:259-6e8dddc",
+    "instance_id": "mmcdole__gofeed-259",
+    "language": "go",
+    "workdir": "/gofeed"
+  },
+  "moov-io__customers-275": {
+    "arch": "arm64",
+    "commit": "fce1954",
+    "digest": "sha256:6d880819812205076d2ef5ae497e4ca668d8aea30471de3356e7da1273e3a8af",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-moov-io-customers:275-fce1954",
+    "instance_id": "moov-io__customers-275",
+    "language": "go",
+    "workdir": "/customers"
+  },
+  "nats-io__nats-server-4298": {
+    "arch": "arm64",
+    "commit": "37d3220",
+    "digest": "sha256:41e4b796ad1952d8656515a4f23cc9c2c1c63216bd5219c1765a185f9f87091f",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-nats-io-nats-server:4298-37d3220",
+    "instance_id": "nats-io__nats-server-4298",
+    "language": "go",
+    "workdir": "/nats-server"
+  },
+  "nats-io__nats-server-5783": {
+    "arch": "arm64",
+    "commit": "1e1169b",
+    "digest": "sha256:d3925b6fac132609536dccedd561f38ae92f9a0d86870e3c29fabbf3d6aaef4c",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-nats-io-nats-server:5783-1e1169b",
+    "instance_id": "nats-io__nats-server-5783",
+    "language": "go",
+    "workdir": "/nats-server"
+  },
+  "ontodev__robot-1225": {
+    "arch": "arm64",
+    "commit": "27d5fd3",
+    "digest": "sha256:76844fedb7c5c305aed417cfdfbc73389fc746bca8775b3475c227ea1babd39e",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-ontodev-robot:1225-27d5fd3",
+    "instance_id": "ontodev__robot-1225",
+    "language": "java",
+    "workdir": "/robot"
+  },
+  "openrefine__openrefine-6161": {
+    "arch": "arm64",
+    "commit": "307d8bf",
+    "digest": "sha256:7c8ca59e1e7bddfdf687f6291731ba7a6fbb7cf76721010f4b0f88b8dd1ecd0e",
+    "image": "127.0.0.1:5500/java-settings-1224:refine",
+    "instance_id": "openrefine__openrefine-6161",
+    "language": "java",
+    "settings_sha256": "c4c36f672b6580a8b49795c3e08a586b470f8869da629b741d98ebf997d0f2df",
+    "workdir": "/OpenRefine"
+  },
+  "openrefine__openrefine-7176": {
+    "arch": "arm64",
+    "commit": "d92d8e5",
+    "digest": "sha256:90e95ebb8d17fc3830f858f08fea2701839805407d0c7ff73f3c26174b887977",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-openrefine-openrefine:7176-d92d8e5",
+    "instance_id": "openrefine__openrefine-7176",
+    "language": "java",
+    "workdir": "/OpenRefine"
+  },
+  "opossum-tool__opossumui-2503": {
+    "arch": "arm64",
+    "commit": "0da6d46",
+    "digest": "sha256:3f3cd3c8c350a0d57c0b785688d85a31c9a8dad8e780547b5ef64525fcd993cb",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-opossum-tool-opossumui:2503-0da6d46",
+    "instance_id": "opossum-tool__opossumui-2503",
+    "language": "ts",
+    "workdir": "/OpossumUI"
+  },
+  "ota-meshi__eslint-plugin-regexp-285": {
+    "arch": "arm64",
+    "commit": "0eced9d",
+    "digest": "sha256:ddd599ebe5482b1272a8c874d9f6acc4615855d88ef636ab54eeec0f977dafd1",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-ota-meshi-eslint-plugin-regexp:285-0eced9d",
+    "instance_id": "ota-meshi__eslint-plugin-regexp-285",
+    "language": "ts",
+    "workdir": "/eslint-plugin-regexp"
+  },
+  "ota-meshi__eslint-plugin-svelte-302": {
+    "arch": "arm64",
+    "commit": "1349cf7",
+    "digest": "sha256:ef5f1cb4156c7e854a52c23c5cb54b736f0989bbfef70b4c20880c83d49b157b",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-ota-meshi-eslint-plugin-svelte:302-1349cf7",
+    "instance_id": "ota-meshi__eslint-plugin-svelte-302",
+    "language": "ts",
+    "workdir": "/eslint-plugin-svelte"
+  },
+  "plexsystems__konstraint-275": {
+    "arch": "arm64",
+    "commit": "2113156",
+    "digest": "sha256:36b7f0ca1291211d4b1c106d50e867e69e12a15dc28a32cfeca20e49d3107ef0",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-plexsystems-konstraint:275-2113156",
+    "instance_id": "plexsystems__konstraint-275",
+    "language": "go",
+    "workdir": "/konstraint"
+  },
+  "primefaces__primefaces-8980": {
+    "arch": "arm64",
+    "commit": "d09ef48",
+    "digest": "sha256:3f8f3d34ea922f19380e3f577e608fe912a1653f0b9fc3d0aab26c1861d92ba4",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-primefaces-primefaces:8980-d09ef48",
+    "instance_id": "primefaces__primefaces-8980",
+    "language": "java",
+    "workdir": "/primefaces"
+  },
+  "promptfoo__promptfoo-88": {
+    "arch": "arm64",
+    "commit": "8de6e12",
+    "digest": "sha256:959802f1f0c977e1f475edefd78c36a7389bd33e6015021828d7cfd2eee1db44",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-promptfoo-promptfoo:88-8de6e12",
+    "instance_id": "promptfoo__promptfoo-88",
+    "language": "ts",
+    "workdir": "/promptfoo"
+  },
+  "rancher-sandbox__cluster-api-provider-rke2-115": {
+    "arch": "arm64",
+    "commit": "e9f3693",
+    "digest": "sha256:6b5c2c0de5529527682ef79318eab9092ec6fdc85216541cc2b80ad0b2487973",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-rancher-sandbox-cluster-api-provider-rke2:115-e9f3693",
+    "instance_id": "rancher-sandbox__cluster-api-provider-rke2-115",
+    "language": "go",
+    "workdir": "/cluster-api-provider-rke2"
+  },
+  "rs__zerolog-663": {
+    "arch": "arm64",
+    "commit": "e5aa7e3",
+    "digest": "sha256:ad091b30f5ff2d5d0b2133fc9098c30cff2c615afa9c2d2b9a0ce9ebd765ddec",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-rs-zerolog:663-e5aa7e3",
+    "instance_id": "rs__zerolog-663",
+    "language": "go",
+    "workdir": "/zerolog"
+  },
+  "spoonlabs__gumtree-spoon-ast-diff-182": {
+    "arch": "arm64",
+    "commit": "bda772d",
+    "digest": "sha256:edcc262aa6206fd4f32777b1a4e4a4b1adf08cfd414360f5bdf5ffede5f20c8d",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-spoonlabs-gumtree-spoon-ast-diff:182-bda772d",
+    "instance_id": "spoonlabs__gumtree-spoon-ast-diff-182",
+    "language": "java",
+    "workdir": "/gumtree-spoon-ast-diff"
+  },
+  "tikv__pd-5480": {
+    "arch": "arm64",
+    "commit": "d269010",
+    "digest": "sha256:4af1a913c0cfe770d05d6236036cfbbdff202ffcae0974085d093c0a0e243778",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-tikv-pd:5480-d269010",
+    "instance_id": "tikv__pd-5480",
+    "language": "go",
+    "workdir": "/pd"
+  },
+  "triggermesh__aws-event-sources-152": {
+    "arch": "arm64",
+    "commit": "12fb626",
+    "digest": "sha256:ce5a1c6a059cbfd523ddce73304952d0fae8dd48f7eddd7455273836cfd90aa8",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-triggermesh-aws-event-sources:152-12fb626",
+    "instance_id": "triggermesh__aws-event-sources-152",
+    "language": "go",
+    "workdir": "/aws-event-sources"
+  },
+  "typescript-eslint__tslint-to-eslint-config-712": {
+    "arch": "arm64",
+    "commit": "56fd915",
+    "digest": "sha256:99fdee698c0a22af7a53bfa5bd20eb4885cbd6c8c41560ce2dd873b07f468776",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-typescript-eslint-tslint-to-eslint-config:712-56fd915",
+    "instance_id": "typescript-eslint__tslint-to-eslint-config-712",
+    "language": "ts",
+    "workdir": "/tslint-to-eslint-config"
+  },
+  "vaskoz__dailycodingproblem-go-562": {
+    "arch": "arm64",
+    "commit": "ae3c2bd",
+    "digest": "sha256:707f8c6fe68e4f924c042402e8182d9c99ed89a855e9440ae8ebcf3d69b422d7",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-vaskoz-dailycodingproblem-go:562-ae3c2bd",
+    "instance_id": "vaskoz__dailycodingproblem-go-562",
+    "language": "go",
+    "workdir": "/dailycodingproblem-go"
+  },
+  "vaskoz__dailycodingproblem-go-653": {
+    "arch": "arm64",
+    "commit": "6dd851b",
+    "digest": "sha256:7dfc36902110904e5d3dca7e22b1e7481e419f11d02fab5bda805909f2b3b67a",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-vaskoz-dailycodingproblem-go:653-6dd851b",
+    "instance_id": "vaskoz__dailycodingproblem-go-653",
+    "language": "go",
+    "workdir": "/dailycodingproblem-go"
+  },
+  "vaskoz__dailycodingproblem-go-763": {
+    "arch": "arm64",
+    "commit": "75b96f3",
+    "digest": "sha256:5660b7e17063641e976391af4749979ff5c5ea352a3beb05782eeaf0d405b72b",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-vaskoz-dailycodingproblem-go:763-75b96f3",
+    "instance_id": "vaskoz__dailycodingproblem-go-763",
+    "language": "go",
+    "workdir": "/dailycodingproblem-go"
+  },
+  "wikidata__wikidata-toolkit-717": {
+    "arch": "arm64",
+    "commit": "e99f196",
+    "digest": "sha256:1674571c09695c0b3911d3f0af97f8752698157a6af8e13be5e8761c1c291eca",
+    "image": "swr.cn-north-4.myhuaweicloud.com/kunpeng-ai/swerebench-arm64-wikidata-wikidata-toolkit:717-e99f196",
+    "instance_id": "wikidata__wikidata-toolkit-717",
+    "language": "java",
+    "workdir": "/Wikidata-Toolkit"
+  }
+}

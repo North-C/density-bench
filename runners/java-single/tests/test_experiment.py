@@ -1,0 +1,76 @@
+"""Exercise the stage boundaries without a Linux host or SDK."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import experiment
+
+
+class ExperimentTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.raw = experiment.directory(self.root, "case-a") / "raw"
+        self.trial = self.raw / "trial-jdbc"
+        self.trial.mkdir(parents=True)
+        for f in (self.raw.parent / "preflight.json", self.trial / "before.json", self.trial / "after.json"):
+            f.write_text('{"model": "test"}')
+        self.inputs = {"git_commit": "abc", "workload": {"steps": 56}}
+        plan = dict(self.inputs, experiment="case-a", mode="trial", case="jdbc")
+        (self.trial / "plan.json").write_text(json.dumps(plan))
+
+    def test_measurement_needs_a_completed_trial_on_same_inputs(self):
+        def require(**changes):
+            return experiment.require_stage(self.raw, "trial", "jdbc", self.inputs | changes)
+
+        with self.assertRaises(FileNotFoundError):
+            require()
+        marker = self.trial / "verified.json"
+        marker.write_text('{"valid": false}')
+        with self.assertRaises(ValueError):
+            require()
+        marker.write_text('{"valid": true}')
+        self.assertEqual(require(), self.trial)
+        with self.assertRaises(ValueError):
+            require(git_commit="def")
+        with self.assertRaises(ValueError):
+            require(workload={"steps": 49})
+
+        (self.trial / "after.json").write_text('{"model": "other"}')
+        with self.assertRaises(ValueError):
+            require()
+
+    def test_rejects_sample_from_another_plan(self):
+        sample = self.trial / "native-0"
+        sample.mkdir()
+        (sample / "result.json").write_text('{"plan_sha256": "other-plan"}')
+        with self.assertRaisesRegex(ValueError, "another batch"):
+            experiment.verify_run(sample, "trial", experiment.check_replay.JAVA_CASES["jdbc"], "native", 0)
+
+    def test_private_data_cannot_redirect_the_output(self):
+        for name in ("../other", "/tmp", "native55"):
+            with self.assertRaises(ValueError):
+                experiment.directory(self.root, name)
+        (self.raw.parent.parent / "other").symlink_to(self.root)
+        with self.assertRaises(ValueError):
+            experiment.directory(self.root, "other")
+
+    def test_revision_rejects_changes_to_tracked_inputs(self):
+        def git(*args):
+            return subprocess.check_output(["git", "-C", str(self.root), *args], text=True).strip()
+
+        git("init", "-q")
+        config = self.root / "config.json"
+        config.write_text("{}")
+        git("add", "config.json")
+        git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+            "commit", "--no-gpg-sign", "-qm", "fixture")
+        self.assertEqual(experiment.revision(self.root), git("rev-parse", "HEAD"))
+        config.write_text('{"changed": true}')
+        with self.assertRaises(ValueError):
+            experiment.revision(self.root)
