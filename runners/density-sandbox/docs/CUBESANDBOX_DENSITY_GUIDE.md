@@ -745,7 +745,9 @@ python "$SUITE_ROOT/docs/tools/verify_density_run.py" "$RUN_DIR" \
 输出超时和非超时执行异常。默认超时 run 比例门槛为 0；有预定 SLO 时显式传
 `--max-timeout-run-fraction`，不得为了让已完成的结果通过再放宽门槛。
 
-`data_complete` 表示记录完整，`quality_gate_passed` 表示满足该校验器的超时/执行异常门槛。
+`data_complete` 要求每个沙箱槽位各有一次回放，轮次编号为 0。校验器按轨迹、槽位、轮次和步号，逐项核对原始事件与导出结果的退出码、超时和执行失败状态。缺字段、重复步骤或不同轨迹占用同一槽位均不能通过。记录完整且满足超时和执行异常阈值时，`quality_gate_passed` 才为真。
+
+`workload_equivalence_verified` 为假。上游没有提供管道逐段退出码和补丁摘要，单轮沙箱记录也不能与每槽双轮的裸机计划配对。诊断通过不能作为两种环境的性能对比依据。
 时延 SLO 和普通非零返回码的基线比较仍需另行检查。
 校验器不连接 API，不验证实际 VM 并发或清理，故输出 `cleanup_verified=false`。
 将该批次创建的沙箱 ID 与监控中的 `vm_name`、时间窗口关联，确认实际峰值和覆盖时长；配置 N 或

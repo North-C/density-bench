@@ -21,6 +21,13 @@ def executable_count(path):
     return raw.get("instance_id") or path.stem, count
 
 
+def step_status(step, code):
+    status = step.get(code), step.get("timed_out"), step.get("slice_failed")
+    if type(status[0]) is not int or not all(type(flag) is bool for flag in status[1:]):
+        return None
+    return status
+
+
 def audit(run_dir, expected_count, expected_distinct, trajectories, require_monitor,
           max_timeout_run_fraction, cpu_budget=None, vcpus=2):
     errors = []
@@ -51,21 +58,36 @@ def audit(run_dir, expected_count, expected_distinct, trajectories, require_moni
     records = [json.loads(p.read_text()) for p in run_dir.glob("trajectories/*/replay_result.json")]
     if len(records) != expected_distinct:
         errors.append(f"distinct trajectory count {len(records)} != {expected_distinct}")
+    if len({record.get("trajectory_id") for record in records}) != len(records):
+        errors.append("duplicate trajectory export")
     seen = set()
+    exported = {}
     steps_total = nonzero = timeout_steps = infra_steps = timeout_runs = failed_runs = 0
     for record in records:
         tid = record.get("trajectory_id")
         if tid not in expected:
             errors.append(f"trajectory is absent from input data: {tid}")
+        if not record.get("runs"):
+            errors.append(f"empty export: {tid}")
         for run in record.get("runs", []):
             key = (tid, run.get("sandbox_index"), run.get("round_id"))
-            if key in seen:
-                errors.append(f"duplicate run key: {key}")
-            seen.add(key)
+            _, slot, rnd = key
+            if type(slot) is not int or not 1 <= slot <= expected_count or type(rnd) is not int or rnd != 0:
+                errors.append(f"invalid slot or round: {key}")
+            if slot in seen:
+                errors.append(f"duplicate sandbox slot: {slot}")
+            seen.add(slot)
             steps = run.get("steps", [])
             indices = [s.get("index") for s in steps]
-            if tid in expected and indices != list(range(expected[tid])):
+            if (not steps or any(type(i) is not int for i in indices)
+                    or (tid in expected and indices != list(range(expected[tid])))):
                 errors.append(f"missing/reordered steps: {key}")
+            for step in steps:
+                status = step_status(step, "return_code")
+                if status is None:
+                    errors.append(f"missing or malformed step outcome: {key}, step {step.get('index')}")
+                    continue
+                exported[(*key, step.get("index"))] = status
             if run.get("create_error_type") or run.get("kill_error_type"):
                 errors.append(f"create/kill error: {key}")
             t = sum(bool(s.get("timed_out")) for s in steps)
@@ -89,8 +111,17 @@ def audit(run_dir, expected_count, expected_distinct, trajectories, require_moni
     else:
         with series_files[0].open() as f:
             for line in f:
-                if json.loads(line).get("event") == "step":
-                    series_steps += 1
+                event = json.loads(line)
+                if event.get("event") != "step":
+                    continue
+                series_steps += 1
+                key = tuple(event.get(k) for k in ("trajectory_id", "sandbox_index", "round_id", "step_index"))
+                status = step_status(event, "exit_code")
+                if (any(type(i) is not int for i in key[1:]) or status is None
+                        or exported.pop(key, None) != status):
+                    errors.append(f"unexpected, duplicate or mismatched series step: {key}")
+        if exported:
+            errors.append(f"{len(exported)} exported steps missing from series")
         if series_steps != steps_total:
             errors.append("series/export step counts differ")
     monitor_rows = 0
@@ -102,7 +133,7 @@ def audit(run_dir, expected_count, expected_distinct, trajectories, require_moni
     if require_monitor and not monitor_present:
         errors.append("required VM monitor missing or empty")
     timeout_fraction = timeout_runs / len(seen) if seen else 1.0
-    quality_ok = timeout_fraction <= max_timeout_run_fraction and infra_steps == 0
+    quality_ok = not errors and timeout_fraction <= max_timeout_run_fraction and infra_steps == 0
     return {
         "run_dir": str(run_dir), "data_complete": not errors, "errors": errors,
         "quality_gate_passed": quality_ok,
@@ -117,6 +148,8 @@ def audit(run_dir, expected_count, expected_distinct, trajectories, require_moni
         "native_overcommit_ratio": summary.get("overcommit_ratio"),
         "configured_cpu_overcommit": expected_count * vcpus / cpu_budget if cpu_budget else None,
         "monitor_rows": monitor_rows, "monitor_present": monitor_present,
+        # The upstream format omits per-command pipeline codes and patch digests.
+        "workload_equivalence_verified": False,
         "cleanup_verified": False,
         "scope": "one round exec_only; cleanup and observed VM concurrency require separate live inventory/monitor checks",
     }
@@ -141,7 +174,7 @@ def main():
         result = audit(a.run_dir.resolve(), a.expected_count, a.expected_distinct,
                        a.trajectories.resolve(), a.require_monitor,
                        a.max_timeout_run_fraction, a.cpu_budget, a.vcpus)
-    except (ValueError, OSError, KeyError) as exc:
+    except (ValueError, OSError, KeyError, TypeError, AttributeError) as exc:
         p.exit(2, f"audit error: {exc}\n")
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0 if result["data_complete"] and result["quality_gate_passed"] else 1
