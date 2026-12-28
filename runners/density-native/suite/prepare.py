@@ -1,5 +1,5 @@
 """Extract image filesystems for replay without executing container code.
-Build a catalogue with: python3 prepare.py catalog --repo /path/to/density-bench
+Optional catalogue from external image lists and manifest: prepare.py catalog --repo INPUT_ROOT
 Place catalog.json in <root>/prep; then run: python3 prepare.py extract --root <root>
 SWR cache misses require umoci 0.6.0 in <root>/prep. No login or global installs.
 Download umoci.linux.{arm64,amd64} from the opencontainers/umoci v0.6.0 release,
@@ -24,7 +24,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SPECIAL = {"microsoft__mssql-jdbc-1838": "mssql", "openrefine__openrefine-6161": "refine"}
+SPECIAL = ("microsoft__mssql-jdbc-1838", "openrefine__openrefine-6161")
 FIRST = [
     *SPECIAL,
     "alangpierce__sucrase-800",
@@ -71,13 +71,14 @@ def write_json(path, data):
 
 def catalog(repo, arch):
     label = "arm64" if arch == "arm64" else "x86"
-    code = "kp" if arch == "arm64" else "ep"
-    port = 5500 if code == "kp" else 5000
+    machine = {"arm64": "aarch64", "amd64": "x86_64"}[arch]
     images = (repo / f"images/verified-55-{label}.txt").read_text().splitlines()
     with (repo / "swerebench-offline-replays-master/verified-135/manifest.csv").open() as f:
         rows = {r["image_" + label]: r for r in csv.DictReader(f)}
-    with (repo / "perf-results/java-settings-1224" / code / "images.csv").open() as f:
-        new = {r["case"]: r for r in csv.DictReader(f)}
+    suite = Path(__file__).resolve().parent
+    cases = json.loads((suite.parents[2] / "configs/java-single.json").read_text())
+    java = {item["instance_id"]: item["images"][machine] for item in cases.values()}
+    settings = hashlib.sha256((suite / "settings.xml").read_bytes()).hexdigest()
     out = {}
     for image in images:
         r = rows[image]
@@ -95,12 +96,7 @@ def catalog(repo, arch):
             "commit": image.rsplit("-", 1)[1],
         }
         if name in SPECIAL:
-            spec = new[SPECIAL[name]]
-            item.update(
-                image=f"127.0.0.1:{port}/" + spec["tag"],
-                digest=spec["image"],
-                settings_sha256=spec["settings_sha256"],
-            )
+            item.update(image=java[name], digest=java[name].split("@")[1], settings_sha256=settings)
         out[name] = item
     if len(out) != 55 or not set(FIRST) <= out.keys():
         raise ValueError("Unexpected selection")

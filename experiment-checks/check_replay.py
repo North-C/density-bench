@@ -1,4 +1,4 @@
-"""Check replay work against frozen ARM64 references. Does not score timings."""
+"""Check replay work against the reviewed references for each experiment."""
 import argparse
 import csv
 import hashlib
@@ -8,8 +8,9 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1] / "perf-results/native55"
-sys.path.insert(0, str(ROOT.parents[1] / "runners/density-native/suite"))
+REPO = Path(__file__).resolve().parents[1]
+ROOT = REPO / "perf-results/native55"
+sys.path.insert(0, str(REPO / "runners/density-native/suite"))
 import validate
 
 # One-based command numbers. Keep the reviewed reference fixed before a rerun.
@@ -22,12 +23,25 @@ LOCK = {
     "alangpierce__sucrase-800": "58750778dfe7b0e77940bcc343eab96464d9c0e19e369fcb3c545675d3dfdbd4",
 }
 
+JAVA_CASES = json.loads((REPO / "configs/java-single.json").read_text())
+JAVA = {spec["instance_id"]: spec for spec in JAVA_CASES.values()}
+for case_id, spec in JAVA.items():
+    LIMITS[case_id] = {int(i): t for i, t in spec["maven_min_seconds"].items()}
 
-def reference(case):
+
+def reference(case, batch=None):
     if case not in LIMITS:
         raise ValueError(f"unreviewed case: {case}")
-    raw = (ROOT / "kp/reference" / (case + ".json")).read_bytes()
-    if hashlib.sha256(raw).hexdigest() != LOCK[case]:
+    if case in JAVA:
+        if batch is None:
+            raise ValueError("missing Java batch")
+        arch = json.loads((batch / "plan.json").read_text())["arch"]
+        expected = JAVA[case]["reference_sha256"][arch]
+        raw = (batch / "reference.json").read_bytes()
+    else:
+        expected = LOCK[case]
+        raw = (ROOT / "kp/reference" / (case + ".json")).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
         raise ValueError(f"{case}: reference changed")
     return json.loads(raw)
 
@@ -49,7 +63,7 @@ def check(path):
     run = json.loads((path / "result.json").read_text())
     steps = [json.loads(line) for line in (path / "steps.jsonl").read_text().splitlines()]
     case = run["instance_id"]
-    ref = reference(case)
+    ref = reference(case, path.parent)
     if run["steps"] != ref["steps"] or [s["step"] for s in steps] != list(range(1, ref["steps"] + 1)):
         return ["incomplete, duplicate or reordered steps"]
     errors = timing(case, steps)
@@ -62,7 +76,22 @@ def check(path):
     run["stdout_sizes"] = sizes
     if run["source_sha256"] != ref["source_sha256"]:
         errors.append("different input trace")
-    if validate.outcome(run) != "matched" or run.get("memory_failcnt"):
+    if case in JAVA:
+        # quota-three records the final verdict after teardown instead of launcher_rc.
+        if (run["valid"] is not True or run["errors"] or run.get("pid_limit_hits")
+                or run.get("memory_failcnt") or run.get("launcher_rc", 0) != 0):
+            errors.append("invalid quota replay or resource limit")
+        spec = JAVA[case]
+        if ref["steps"] != spec["steps"]:
+            errors.append("unexpected step count")
+        if (run["classes"], run["runtime_jars"]) != (spec["classes"], spec["runtime_jars"]):
+            errors.append("unexpected compiler output")
+        if case == JAVA_CASES["jdbc"]["instance_id"]:
+            log = (path / "commands.log").read_text()
+            step = min(LIMITS[case])
+            if "BUILD SUCCESS" not in log.partition(f"### step {step}\n")[2].partition(f"### step {step+1}\n")[0]:
+                errors.append(f"missing Maven success at step {step}")
+    elif validate.outcome(run) != "matched" or run.get("memory_failcnt"):
         errors.append("execution error, timeout or resource limit")
     errors.extend(validate.compare(case, ref, run))
     for i in LIMITS[case]:
@@ -88,7 +117,7 @@ def history():
         groups[r["sample"], r["case"], r["slot"], r["round"]].append(r)
     if not groups:
         raise ValueError("empty history")
-    refs = {case: reference(case) for case in LIMITS}
+    refs = {case: reference(case) for case in LIMITS if case not in JAVA}
     for (sample, case, slot, rnd), rows in groups.items():
         ref = refs[case]
         steps = [dict(step=int(r["step"]), seconds=float(r["seconds"]),
