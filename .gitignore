@@ -18,3 +18,7 @@ __pycache__/
 /runners/density-native/*.lock
 /runners/density-native/slots.csv
 /runners/density-native/STOP
+
+# Private developer notes
+/AGENTS.md
+/decisions.md

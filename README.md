@@ -2,7 +2,7 @@
 
 把编码智能体执行过的命令按原顺序重放，检查各环境是否完成了相同工作，再比较命令耗时。本仓库统一维护测试代码、配置、验收和复现指南。新实验使用 Git 管理的执行器。已发布数据集保留当时的源码、记录和复算方法。
 
-[协作约定](AGENTS.md) · [决策记录](decisions.md) · [实验流程](docs/workflow.md) · [PR 规范](docs/pull_requests.md) · [PR 模板](docs/pull_request_template.md)
+[实验流程](docs/workflow.md) · [PR 规范](docs/pull_requests.md) · [PR 模板](docs/pull_request_template.md)
 
 ## 选择入口
 
